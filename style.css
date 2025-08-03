@@ -1,0 +1,59 @@
+body {
+  margin: 0;
+  background-color: #fdf6f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.container {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  perspective: 1000px;
+}
+
+.envelope video {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.envelope {
+  transition: transform 1s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+.hidden {
+  display: none;
+}
+
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+  filter: brightness(1.05);
+}
+
+@keyframes fadeInCard {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
